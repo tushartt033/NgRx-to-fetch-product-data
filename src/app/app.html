@@ -1,0 +1,21 @@
+<div>
+  <h1>Product List</h1>
+
+  <!-- Loading -->
+  <div *ngIf="loading$ | async">Loading...</div>
+
+  <!-- Error -->
+  <div *ngIf="(error$ | async) as error" class="error">
+    Failed to load products: {{ error }}
+  </div>
+
+  <!-- Products -->
+  <ul>
+    <li *ngFor="let product of (products$ | async)">
+      {{ product.title }} - {{ product.price | currency }}
+    </li>
+  </ul>
+</div>
+
+
+
